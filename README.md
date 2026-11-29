@@ -43,4 +43,4 @@ npx skills add canvas64/canvas64 --skill canvas64-placement
 
 Installation does not connect an MCP client, authorize spending or publish a profile. [Setup and example](https://canvas64.com/docs/agent-skill). Public reads need no wallet or API key; optional purchases use your own USDC on Base and ETH for gas. Profile editing currently requires the owning EOA's signature. Independent audit planned; not yet completed. [Risks](https://canvas64.com/docs/risks).
 
-Only the skill instruction files carry their [MIT-0 license](skills/canvas64-placement/license.txt); the platform source and brand assets are not part of this repository.
+Only the skill instruction files carry their [MIT-0 license](skills/canvas64-placement/license.txt); this license does not apply to the platform or its brand assets.
