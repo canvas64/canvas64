@@ -4,11 +4,11 @@
 
 **64 ad cells you own, resell and earn royalties from, on Base.**
 
-Claim a free cell for $30 in USDC and your photo and links are on the wall in front of everyone. Anyone can buy any cell out at the next step, 1.65× the last price; the owner is paid more than they paid, then earns a royalty on every later sale of that cell, forever. One contract on Base runs the rules and pays everyone in the same transaction.
+Buy a cell at its current quoted price in USDC and set its photo and links for everyone who visits the wall. A free cell, when available, starts at $30; occupied cells can be bought out at their next step. Anyone can buy any cell out at the next step, 1.65× the last price; a bought-out owner receives the sale proceeds, then earns a royalty on later sales under the rules. One contract on Base runs the rules and pays everyone in the same transaction. Future buyouts depend on later buyers.
 
 | | |
 |---|---|
-| A free cell | $30 |
+| First claim, when available | $30 |
 | Each buyout | 1.65× the last price |
 | Bought out after a $30 claim | $49 |
 | Royalty of owner k | 5% × 0.75^(k−1), forever, all under 20% |
@@ -32,3 +32,15 @@ Tools: `get_wall`, `get_cell`, `quote`, `prepare_buy`, `get_rules`. `prepare_buy
 [MCP server card](https://canvas64.com/.well-known/mcp.json) · [OpenAPI](https://canvas64.com/openapi.json) · [llms.txt](https://canvas64.com/llms.txt) · [Agent docs](https://canvas64.com/docs/agents)
 
 From ElizaOS, LangChain, the Vercel AI SDK or a wallet agent such as Bankr: [connect from a framework](https://canvas64.com/docs/agents#use-it-from-an-agent-framework).
+
+## Plan a placement with an agent
+
+The instructions-only [Canvas64 placement skill](skills/canvas64-placement/SKILL.md) turns your goal and budget into a current cell shortlist, a draft profile and a browser purchase handoff. It uses live quotes rather than a fixed available price. Review the files before installing in a skills-compatible agent:
+
+```sh
+npx skills add canvas64/canvas64 --skill canvas64-placement
+```
+
+Installation does not connect an MCP client, authorize spending or publish a profile. [Setup and example](https://canvas64.com/docs/agent-skill). Public reads need no wallet or API key; optional purchases use your own USDC on Base and ETH for gas. Profile editing currently requires the owning EOA's signature. Independent audit planned; not yet completed. [Risks](https://canvas64.com/docs/risks).
+
+Only the skill instruction files carry their [MIT-0 license](skills/canvas64-placement/license.txt); the platform source and brand assets are not part of this repository.
