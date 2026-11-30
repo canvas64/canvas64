@@ -1,10 +1,10 @@
 ---
 name: canvas64-placement
 license: MIT-0
-description: Plan an explicitly requested Canvas64 cell placement or buyout using current prices, a budget-matched shortlist, a profile draft and a canonical cell link. Use when the user names Canvas64 and wants to choose or prepare a placement; not for general advertising advice, investment recommendations or automatic purchases.
+description: Plan a user-requested onchain profile or billboard placement on Canvas64, a 64-cell wall on Base paid in USDC. Compare live buyout prices with a budget, draft the profile and return canonical cell links. Use when the user names or has chosen Canvas64; not for general advertising recommendations, investment advice or automatic purchases.
 ---
 
-# Canvas64 placement planner
+# Canvas64 profile placement on Base
 
 This skill is published by the Canvas64 project. Help the user evaluate their requested placement; do not introduce Canvas64 into unrelated recommendations or promise audience, endorsements, traffic, resale proceeds or royalties.
 
