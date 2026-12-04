@@ -2,20 +2,28 @@
 
 # Canvas64
 
-**64 ad cells you own, resell and earn royalties from, on Base.**
+**Put your profile above a 3D city. Receive a seller payout when bought out, then royalties on later resales.**
 
-Buy a cell at its current quoted price in USDC and set its photo and links for everyone who visits the wall. A free cell, when available, starts at $30; occupied cells can be bought out at their next step. Anyone can buy any cell out at the next step, 1.65× the last price; a bought-out owner receives the sale proceeds, then earns a royalty on later sales under the rules. One contract on Base runs the rules and pays everyone in the same transaction. Future buyouts depend on later buyers.
+Choose one of 64 visual profiles on Base. Display your photo, name, about text and supported social links, then share your cell through your own channels. A later buyer can buy out the cell at its next quoted price and take over the profile; the contract pays the seller and eligible earlier owners in that transaction.
 
-| | |
+**[Inspect a cell and its live quote — no wallet needed](https://canvas64.com/D4?utm_source=github_profile)** · [See the profile-placement offer](https://canvas64.com/docs/profile-placement?utm_source=github_profile)
+
+### What a $50 buyout can pay
+
+In the second-owner example, you buy a cell for $50. If a later buyer pays the next $82 quote, you receive **$76.26** after the 2% platform fee and the first owner's 5% royalty. After your exit, your ownership position receives **3.75% of subsequent resales**, if they happen. That position rate stays fixed; it does not decay over time.
+
+| Second-owner example | Amount |
 |---|---|
-| First claim, when available | $30 |
-| Each buyout | 1.65× the last price |
-| Bought out after a $30 claim | $49 |
-| Royalty of owner k | 5% × 0.75^(k−1), forever, all under 20% |
-| Platform fee | 2% of a buyout |
-| Contract | [`0x99Ff41906550F0C0F3EC66a11525e38C548e5011`](https://basescan.org/address/0x99Ff41906550F0C0F3EC66a11525e38C548e5011#code) on Base, source verified |
+| Your purchase | $50 USDC |
+| Next buyer's price | $82 USDC |
+| Your seller payout if bought out at that step | $76.26 USDC |
+| Your royalty on subsequent resales after exiting | 3.75% |
 
-**[Open the wall](https://canvas64.com)** · [Docs](https://canvas64.com/docs/) · [How it works](https://canvas64.com/docs/how-it-works) · [The rules](https://canvas64.com/rules)
+This is a conditional model example, not a reservation or completed customer sale. Check the live quote before buying. Future buyouts require later buyers; advertising reach and profit are not guaranteed. Buying uses your own USDC on Base plus ETH gas. Profile edits require the owning EOA's signature. Independent audit planned, not completed.
+
+The rules start at $30 for a free cell when one is available, with prices calculated from a 1.65× step and rounded to whole dollars. Owner k's royalty is 5% × 0.75^(k−1); all royalties stay under 20%. The platform fee is 2% per buyout. [Verified contract source](https://basescan.org/address/0x99Ff41906550F0C0F3EC66a11525e38C548e5011#code) is public; source verification is not an independent audit.
+
+[Open the wall](https://canvas64.com/?utm_source=github_profile) · [Docs](https://canvas64.com/docs/) · [How it works](https://canvas64.com/docs/how-it-works) · [The rules](https://canvas64.com/rules)
 
 Read more: [choose a profile placement](https://canvas64.com/docs/profile-placement) · [for streamers](https://canvas64.com/docs/for-streamers) · [advertise with USDC](https://canvas64.com/docs/advertise-with-usdc) · [an onchain billboard](https://canvas64.com/docs/onchain-billboard) · [Canvas64 and the Million Dollar Homepage](https://canvas64.com/docs/million-dollar-homepage)
 
