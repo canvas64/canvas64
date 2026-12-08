@@ -10,6 +10,8 @@ Choose one of 64 visual profiles on Base. Display your photo, name, about text a
 
 **[Inspect a cell and its live quote — no wallet needed](https://canvas64.com/D4?via=github_city_dec8&utm_source=github_city_dec8)** · [See the profile-placement offer](https://canvas64.com/docs/profile-placement?utm_source=github_profile)
 
+**[Try your image in the city before buying — no wallet needed](https://canvas64.github.io/canvas64/try-your-photo.html)**. Open a cell, choose “Try your photo”, and frame your own image locally. The preview does not publish or reserve a cell.
+
 ### What a $50 buyout can pay
 
 In the second-owner example, you buy a cell for $50. If a later buyer pays the next $82 quote, you receive **$76.26** after the 2% platform fee and the first owner's 5% royalty. After your exit, your ownership position receives **3.75% of subsequent resales**, if they happen. That position rate stays fixed; it does not decay over time.

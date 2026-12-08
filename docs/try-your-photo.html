@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try your image before buying — Canvas64</title>
+<meta name="description" content="Preview your image on a Canvas64 cell without connecting a wallet. Explore the city, try the framing, then inspect the live purchase quote.">
+<link rel="canonical" href="https://canvas64.github.io/canvas64/try-your-photo.html">
+<style>
+:root { color-scheme: dark; font-family: system-ui, sans-serif; color: #e8edf7; background: #080c18; line-height: 1.65; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(880px, 100%); margin: 0 auto; padding: 64px 24px; }
+.kicker { color: #9dc2ff; letter-spacing: .12em; font-size: 13px; }
+h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.12; max-width: 760px; margin: 20px 0; }
+h2 { font-size: 24px; margin-top: 40px; }
+p { max-width: 720px; }
+a { color: #a9cbff; text-underline-offset: 3px; }
+.cta { display: inline-block; padding: 14px 22px; background: #bdd4ff; color: #111a2b; border-radius: 12px; font-weight: 700; text-decoration: none; margin: 12px 0; }
+ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 0; list-style-position: inside; counter-reset: steps; }
+li { list-style: none; border: 1px solid #2a3650; border-radius: 14px; padding: 20px; background: #10182a; }
+li::before { counter-increment: steps; content: counter(steps) ". "; color: #9dc2ff; font-weight: 700; }
+li p { margin: 8px 0 0; color: #c1ccdf; }
+.note { border-left: 3px solid #6f9fe6; padding-left: 18px; color: #c1ccdf; }
+footer { margin-top: 42px; border-top: 1px solid #2a3650; padding-top: 20px; font-size: 14px; color: #a7b5ce; }
+@media (max-width: 560px) { main { padding: 32px 20px; } ol { grid-template-columns: 1fr; } }
+</style>
+<main>
+<div class="kicker">CANVAS64 · TRY BEFORE YOU BUY</div>
+<h1>See your image in the city before you buy.</h1>
+<p>A Canvas64 cell gives your profile a place above a 3D city, with your image and supported social links. Start by trying the look. You can explore, preview your image and inspect a live quote without connecting a wallet.</p>
+<a class="cta" href="https://canvas64.com/?via=preview_first_dec8&amp;utm_source=preview_first_dec8#wall">Open the canvas and try your image</a>
+<ol>
+<li><strong>Choose a cell.</strong><p>Open any cell on the wall. Existing occupied cells can also be inspected and previewed; their live card shows the buyout quote.</p></li>
+<li><strong>Choose “Try your photo”.</strong><p>Stay disconnected from a wallet. Select an image you own or have permission to use.</p></li>
+<li><strong>Frame your image.</strong><p>Adjust its crop and position, then choose “Use this photo” to see the local preview.</p></li>
+<li><strong>Decide whether the placement fits.</strong><p>Keep the card open while reviewing. Closing it or choosing another occupied cell clears that preview. The live purchase quote remains a separate decision.</p></li>
+</ol>
+<p class="note">A disconnected preview stays in your browser. It does not publish an image, reserve a cell or transfer ownership. Other visitors continue seeing the existing profile.</p>
+<h2>If you choose to buy</h2>
+<p>You pay the live quoted price using your own USDC on Base plus ETH gas. Your owning EOA must sign profile edits. You can share your cell through your own channels. A later buyer can buy it out at the next quote; the seller receives the displayed payout and earlier ownership positions receive royalties from subsequent actual resales. Future buyers, audience and earnings are not guaranteed.</p>
+<p><a href="https://canvas64.com/docs/profile-placement">Read the profile, buyout and continuing-royalty guide</a>.</p>
+<footer>Canvas64 team · Built with AI coding assistance. Independent audit planned, not complete. Existing occupied cells include operator-assisted placements; they do not establish independent customers or the portrayed people’s endorsement. <a href="https://canvas64.github.io/canvas64/">City geometry preview</a>.</footer>
+</main>
+</html>
