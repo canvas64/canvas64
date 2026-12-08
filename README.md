@@ -1,4 +1,6 @@
-<img src="social.png" alt="Canvas64: 64 ad cells you own, resell and earn royalties from" width="100%">
+<img src="city-geometry-preview-2026-12-08.png" alt="Canvas64 3D city preview with profile displays hidden" width="100%">
+
+*City preview with profile displays hidden. Check the live site for current availability and quotes.*
 
 # Canvas64
 
@@ -6,7 +8,7 @@
 
 Choose one of 64 visual profiles on Base. Display your photo, name, about text and supported social links, then share your cell through your own channels. A later buyer can buy out the cell at its next quoted price and take over the profile; the contract pays the seller and eligible earlier owners in that transaction.
 
-**[Inspect a cell and its live quote — no wallet needed](https://canvas64.com/D4?utm_source=github_profile)** · [See the profile-placement offer](https://canvas64.com/docs/profile-placement?utm_source=github_profile)
+**[Inspect a cell and its live quote — no wallet needed](https://canvas64.com/D4?via=github_city_dec8&utm_source=github_city_dec8)** · [See the profile-placement offer](https://canvas64.com/docs/profile-placement?utm_source=github_profile)
 
 ### What a $50 buyout can pay
 
