@@ -20,6 +20,9 @@ ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 0
 li { list-style: none; border: 1px solid #2a3650; border-radius: 14px; padding: 20px; background: #10182a; }
 li::before { counter-increment: steps; content: counter(steps) ". "; color: #9dc2ff; font-weight: 700; }
 li p { margin: 8px 0 0; color: #c1ccdf; }
+.example { margin: 32px 0; }
+.example img { display: block; width: min(100%, 440px); height: auto; border: 1px solid #2a3650; border-radius: 12px; }
+.example figcaption { max-width: 640px; margin-top: 12px; color: #a7b5ce; font-size: 14px; }
 .note { border-left: 3px solid #6f9fe6; padding-left: 18px; color: #c1ccdf; }
 footer { margin-top: 42px; border-top: 1px solid #2a3650; padding-top: 20px; font-size: 14px; color: #a7b5ce; }
 @media (max-width: 560px) { main { padding: 32px 20px; } ol { grid-template-columns: 1fr; } }
@@ -35,6 +38,10 @@ footer { margin-top: 42px; border-top: 1px solid #2a3650; padding-top: 20px; fon
 <li><strong>Frame your image.</strong><p>Adjust its crop and position, then choose “Use this photo” to see the local preview.</p></li>
 <li><strong>Decide whether the placement fits.</strong><p>Keep the card open while reviewing. Closing it or choosing another occupied cell clears that preview. The live purchase quote remains a separate decision.</p></li>
 </ol>
+<figure class="example">
+<img src="photo-framing-example-2026-12-14.png" width="880" height="1864" loading="lazy" alt="Canvas64's framing tool with the project's own icon, crop controls and small wall previews. Local preview only; no purchase.">
+<figcaption>Example using Canvas64’s own icon in the real framing tool. “You” is a preview label; this did not publish a profile or transfer ownership. The $50 quote shown was captured on December 14, 2026; check the current quote before deciding. A larger source image gives a sharper close-up.</figcaption>
+</figure>
 <p class="note">A disconnected preview stays in your browser. It does not publish an image, reserve a cell or transfer ownership. Other visitors continue seeing the existing profile.</p>
 <h2>If you choose to buy</h2>
 <p>You pay the live quoted price using your own USDC on Base plus ETH gas. Your owning EOA must sign profile edits. You can share your cell through your own channels. A later buyer can buy it out at the next quote; the seller receives the displayed payout and earlier ownership positions receive royalties from subsequent actual resales. Future buyers, audience and earnings are not guaranteed.</p>
