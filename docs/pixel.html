@@ -80,8 +80,14 @@ const templates={
  heart:'00000000 03300330 31333333 33333333 03333330 00333300 00033000 00000000',
  ship:'00000011 00000111 00001511 00311510 03111100 00013100 07003000 20000000'
 };
-const tags={note:'pxnote_dec21',tern:'pxtern_dec21',github:'pxgit_dec21',remix:'pxremix_dec21'};
-const from=new URLSearchParams(location.search).get('from');
+const tags={nst:'pxnst_dec21',fns:'pxfns_dec21',note:'pxnote_dec21',tern:'pxtern_dec21',github:'pxgit_dec21',remix:'pxremix_dec21'};
+const params=new URLSearchParams(location.search);
+const sourceHosts={'nosignuptools.com':'nst','freenosignup.com':'fns'};
+let from=params.get('from');
+if(!from && document.referrer){
+ const host=new URL(document.referrer).hostname.replace(/^www\./,'');
+ if(Object.hasOwn(sourceHosts,host))from=sourceHosts[host];
+}
 const tag=Object.hasOwn(tags,from)?tags[from]:'pixel_dec21';
 $('wall').href='https://canvas64.com/?via='+tag+'&utm_source='+tag+'#wall';
 const decode=s=>Array.from(s.replaceAll(' ',''),Number);
