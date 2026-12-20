@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#161622">
+<meta name="description" content="Draw an 8×8 pixel avatar, import eight hex rows and export a crisp PNG. Share an editable drawing with a friend. Free, no account or wallet.">
+<title>8×8 pixel avatar maker · Canvas64</title>
+<link rel="canonical" href="https://canvas64.github.io/canvas64/pixel.html">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#171721;--paper:#f9f4e9;--hot:#ffad6a;--dim:#b8bacb}
+body{margin:0;color:var(--paper);background:#161622;font:16px/1.45 system-ui,sans-serif}
+main{width:min(920px,92%);margin:auto;padding:28px 0}
+header,.row,.tools,.colors{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header,.tag,summary,label{font:600 13px ui-monospace,monospace;letter-spacing:.04em}
+a{color:inherit;text-underline-offset:4px}header b{color:var(--hot);font-size:16px}
+h1{font-size:clamp(34px,6vw,65px);line-height:1.04;letter-spacing:-.058em;margin:28px 0 8px}
+p{margin:8px 0 16px;color:var(--dim)}.studio{display:grid;grid-template-columns:1.07fr 1fr;gap:clamp(24px,5vw,60px);margin:26px 0}
+button,.button,input{font:inherit;font-weight:650;padding:11px 15px;min-height:44px;background:#303043;border:none;color:inherit;border-radius:10px;cursor:pointer;text-decoration:none}
+button:hover,.button:hover{filter:brightness(1.16)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);touch-action:none;user-select:none;aspect-ratio:1;border:2px solid #686779;border-radius:15px;overflow:hidden}
+#grid button{min-height:0;border-radius:0;padding:0;box-shadow:inset 0 0 0 1px #8c8fa544}
+#grid button:focus-visible{outline:3px solid #5aeaff;outline-offset:-4px;z-index:1}
+.tools{margin-top:12px;gap:6px}.tools button{flex:1;padding:9px 5px;font-size:14px}
+.tag{color:var(--hot)}.colors{margin:12px 0 18px;gap:7px}
+.colors button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff36;position:relative}
+.colors [aria-pressed=true]{border:3px solid white;box-shadow:0 0 0 2px var(--ink) inset}
+canvas{image-rendering:pixelated;width:72px;height:72px;border-radius:10px;box-shadow:0 0 0 1px #ffffff42}
+.action{background:var(--hot);color:var(--ink)}.button{background:#d6f7ac;color:var(--ink);display:block;text-align:center}
+#msg{display:block;color:#d6f7ac;min-height:24px;margin:6px 0;font-size:14px}
+details{border-block:1px solid #ffffff28;padding:14px 0;margin:6px 0 20px}
+summary{cursor:pointer;padding:5px 0}input{width:100%;margin:7px 0;font:15px monospace;cursor:text}small{display:block;color:var(--dim);margin-top:8px}
+footer{padding:14px 0 22px;border-top:1px solid #ffffff28;font-size:14px}
+@media(max-width:700px){main{max-width:440px;padding-top:16px}.studio{grid-template-columns:1fr;margin-top:16px}h1{margin-top:20px}.tools{gap:4px}.tools button{font-size:13px}.colors{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.colors button{width:100%;height:auto;min-height:0;padding:0;aspect-ratio:1;max-width:48px}canvas{width:56px;height:56px}header{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>▦ Canvas64</b><a href="try-your-photo.html">Photo preview guide ↗</a></header>
+<h1>What fits in 64 pixels?</h1>
+<p>Give the cat a new expression, or clear the grid and start fresh. Tap or drag to draw.</p>
+<noscript>Enable JavaScript to draw and download a PNG.</noscript>
+<section class="studio" aria-label="Pixel editor">
+<div>
+<div id="grid" role="group" aria-label="Eight by eight drawing. Use arrow keys to move and space to paint."></div>
+<div class="tools"><button id="undo">Undo</button><button id="clear">Clear</button><button id="cat">Cat</button><button id="heart">Heart</button><button id="ship">Rocket</button></div>
+</div>
+<div>
+<div class="row"><div><div class="tag">01 / PICK AN INK</div><small id="ink"></small></div><canvas width="8" height="8" aria-label="Avatar preview"></canvas></div>
+<div class="colors" id="colors"></div>
+<div class="tools"><button class="action" id="save">Save PNG ↓</button><button id="share">Copy remix link</button></div>
+<small>512 × 512 PNG. A remix link includes your pixels. Anyone with the link can edit a copy.</small>
+<output id="msg" aria-live="polite"></output><input hidden id="manual" readonly aria-label="Copy this link">
+<details><summary>Import or copy eight hex rows</summary>
+<p>One byte per row, top to bottom. The high bit is on the left. Import uses the selected ink on midnight. Export treats every other color as ink.</p>
+<label for="bytes">Eight hex bytes</label><input id="bytes" maxlength="40" autocomplete="off" spellcheck="false">
+<div class="tools"><button id="load">Import rows</button><button id="read">Read drawing</button></div>
+</details>
+<div class="tag">02 / SEE IT ON THE CITY WALL</div>
+<p>Save your PNG first. On the wall, pick any square, choose <strong>Try your photo</strong> and select the file. The preview is free. No wallet needed.</p>
+<a class="button" id="wall" href="https://canvas64.com/?via=pixel_dec21&amp;utm_source=pixel_dec21#wall" target="_blank" rel="noopener">Open the Canvas64 wall ↗</a>
+</div>
+</section>
+<footer>
+<p>This editor runs in your browser. It never uploads your image. Save before closing the page.</p>
+<p>Publishing a profile with supported social links costs USDC on Base plus ETH gas. A buyout replaces your profile. Check the live price and payout details before deciding. No guaranteed reach or resale. Some placements are team-assisted. Editing requires an EOA signature. The independent audit is pending. <a href="https://canvas64.com/docs/profile-placement">Buyer guide</a></p>
+<small>Canvas64 team · Built with AI assistance</small>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const palette=['#171721','#fff5dc','#ff9948','#f55070','#bf95ff','#4690ff','#67dfc6','#ffe05b'];
+const names=['Midnight / erase','Cream','Orange','Rose','Lilac','Blue','Mint','Sun'];
+const templates={
+ cat:'20000002 22000022 22222222 20222202 22200222 02211220 00222200 00000000',
+ heart:'00000000 03300330 31333333 33333333 03333330 00333300 00033000 00000000',
+ ship:'00000011 00000111 00001511 00311510 03111100 00013100 07003000 20000000'
+};
+const tags={note:'pxnote_dec21',tern:'pxtern_dec21',github:'pxgit_dec21',remix:'pxremix_dec21'};
+const from=new URLSearchParams(location.search).get('from');
+const tag=Object.hasOwn(tags,from)?tags[from]:'pixel_dec21';
+$('wall').href='https://canvas64.com/?via='+tag+'&utm_source='+tag+'#wall';
+const decode=s=>Array.from(s.replaceAll(' ',''),Number);
+let pixels=decode(templates.cat),ink=2,drag=null;
+const undo=[],cells=[],pens=[],ctx=document.querySelector('canvas').getContext('2d');
+const msg=s=>{$('msg').textContent=s;$('manual').hidden=true};
+function select(n){ink=n;pens.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));$('ink').textContent=names[n]}
+function render(){
+ pixels.forEach((v,i)=>{
+  cells[i].style.background=ctx.fillStyle=palette[v];ctx.fillRect(i%8,i>>3,1,1);
+  cells[i].setAttribute('aria-label','Row '+((i>>3)+1)+', column '+(i%8+1)+', '+names[v]);
+ });
+ $('undo').disabled=!undo.length;
+}
+function remember(){undo.push(pixels.slice());if(undo.length>80)undo.shift();msg('')}
+function replace(next){remember();pixels=next;render()}
+function paint(n){if(pixels[n]!==ink){pixels[n]=ink;render()}}
+for(let i=0;i<64;i++){
+ const b=document.createElement('button');b.dataset.pixel=i;b.tabIndex=i? -1:0;
+ b.onkeydown=e=>{
+  const delta={ArrowUp:-8,ArrowDown:8,ArrowRight:1,ArrowLeft:-1}[e.key];
+  if(delta){e.preventDefault();const next=cells[i+delta];if(next){b.tabIndex=-1;next.tabIndex=0;next.focus()}}
+ };
+ b.onfocus=()=>{cells.forEach(c=>c.tabIndex=c===b?0:-1)};
+ b.onclick=e=>{if(e.detail===0){remember();paint(i)}};
+ cells.push(b);$('grid').append(b);
+}
+$('grid').onpointerdown=e=>{
+ if(e.button!==0||drag!==null||!e.target.hasAttribute('data-pixel'))return;
+ drag=e.pointerId;$('grid').setPointerCapture(drag);remember();paint(+e.target.dataset.pixel);
+};
+$('grid').onpointermove=e=>{
+ if(e.pointerId!==drag)return;
+ const i=document.elementFromPoint(e.clientX,e.clientY)?.dataset.pixel;
+ if(i!==undefined)paint(+i);
+};
+$('grid').onlostpointercapture=()=>drag=null;
+palette.forEach((c,i)=>{
+ const b=document.createElement('button');b.style.background=c;b.title=names[i];b.setAttribute('aria-label',names[i]);b.onclick=()=>select(i);pens.push(b);$('colors').append(b);
+});
+$('undo').onclick=()=>{if(undo.length){pixels=undo.pop();msg('');render()}};
+$('clear').onclick=()=>replace(Array(64).fill(0));
+for(const [id,t] of Object.entries(templates))$(id).onclick=()=>replace(decode(t));
+$('save').onclick=()=>{
+ const out=document.createElement('canvas');out.width=out.height=512;
+ const g=out.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(ctx.canvas,0,0,512,512);
+ const a=document.createElement('a');a.download='canvas64-avatar.png';a.href=out.toDataURL();a.click();msg('PNG ready. Keep this tab open while you preview.');
+};
+$('share').onclick=async()=>{
+ const url=new URL(location.pathname,location.origin);url.search='?from=remix';url.hash=pixels.join('');
+ try{await navigator.clipboard.writeText(url.href);msg('Remix link copied.')}
+ catch{msg('Select and copy your link below.');$('manual').value=url.href;$('manual').hidden=false;$('manual').select()}
+};
+$('read').onclick=()=>{$('bytes').value=Array.from({length:8},(_,r)=>pixels.slice(r*8,r*8+8).reduce((a,v)=>2*a+Number(v!==0),0).toString(16).padStart(2,'0')).join(' ').toUpperCase()};
+$('load').onclick=()=>{
+ const v=$('bytes').value.replace(/\s/g,'');
+ if(!/^[a-f0-9]{16}$/i.test(v)){msg('Enter exactly eight hex bytes.');return}
+ if(!ink)select(1);
+ replace(Array.from(v.match(/../g),n=>parseInt(n,16).toString(2).padStart(8,'0')).join('').split('').map(bit=>Number(bit)*ink));
+};
+if(/^#[0-7]{64}$/.test(location.hash))pixels=decode(location.hash.slice(1));
+else if(location.hash)msg('Invalid drawing link. Showing the cat.');
+select(2);render();$('read').click();
+</script>
+</body>
+</html>
