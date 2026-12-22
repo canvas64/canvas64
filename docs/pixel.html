@@ -16,7 +16,7 @@ header,.row,.tools,.colors{display:flex;align-items:center;gap:10px;flex-wrap:wr
 header,.row{justify-content:space-between}
 header,.tag,summary,label{font:600 13px ui-monospace,monospace;letter-spacing:.04em}
 a{color:inherit;text-underline-offset:4px}header b{color:var(--hot);font-size:16px}
-h1{font-size:clamp(34px,6vw,65px);line-height:1.04;letter-spacing:-.058em;margin:28px 0 8px}
+h1{font-size:clamp(34px,6vw,65px);line-height:1.04;letter-spacing:-.038em;margin:28px 0 8px}
 p{margin:8px 0 16px;color:var(--dim)}.studio{display:grid;grid-template-columns:1.07fr 1fr;gap:clamp(24px,5vw,60px);margin:26px 0}
 button,.button,input{font:inherit;font-weight:650;padding:11px 15px;min-height:44px;background:#303043;border:none;color:inherit;border-radius:10px;cursor:pointer;text-decoration:none}
 button:hover,.button:hover{filter:brightness(1.16)}
@@ -35,18 +35,21 @@ details{border-block:1px solid #ffffff28;padding:14px 0;margin:6px 0 20px}
 summary{cursor:pointer;padding:5px 0}input{width:100%;margin:7px 0;font:15px monospace;cursor:text}small{display:block;color:var(--dim);margin-top:8px}
 footer{padding:14px 0 22px;border-top:1px solid #ffffff28;font-size:14px}
 @media(max-width:700px){main{max-width:440px;padding-top:16px}.studio{grid-template-columns:1fr;margin-top:16px}h1{margin-top:20px}.tools{gap:4px}.tools button{font-size:13px}.colors{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.colors button{width:100%;height:auto;min-height:0;padding:0;aspect-ratio:1;max-width:48px}canvas{width:56px;height:56px}header{font-size:12px}}
+#winterLink{color:#ffe05b;font-weight:650}#winterLink[hidden]{display:none}#lit{color:#ffe05b}#lit:not([hidden]){display:block;margin:10px 0 0;font-weight:650}
 </style>
 </head>
 <body>
 <main>
 <header><b>▦ Canvas64</b><a href="try-your-photo.html">Photo preview guide ↗</a></header>
-<h1>What fits in 64 pixels?</h1>
-<p>Give the cat a new expression, or clear the grid and start fresh. Tap or drag to draw.</p>
+<h1 id="title">What fits in 64 pixels?</h1>
+<p id="intro">Give the cat a new expression, or clear the grid and start fresh. Tap or drag to draw.</p>
+<a id="winterLink" href="?scene=winter" target="_blank" rel="noopener">Light a window in the winter city ↗</a>
 <noscript>Enable JavaScript to draw and download a PNG.</noscript>
 <section class="studio" aria-label="Pixel editor">
 <div>
 <div id="grid" role="group" aria-label="Eight by eight drawing. Use arrow keys to move and space to paint."></div>
-<div class="tools"><button id="undo">Undo</button><button id="clear">Clear</button><button id="cat">Cat</button><button id="heart">Heart</button><button id="ship">Rocket</button></div>
+<output id="lit" hidden aria-live="polite"></output>
+<div class="tools"><button id="undo">Undo</button><button id="clear">Clear</button><button id="cat">Cat</button><button id="heart">Heart</button><button id="ship">Rocket</button><button id="skyline" hidden>Reset city</button></div>
 </div>
 <div>
 <div class="row"><div><div class="tag">01 / PICK AN INK</div><small id="ink"></small></div><canvas width="8" height="8" aria-label="Avatar preview"></canvas></div>
@@ -80,18 +83,31 @@ const templates={
  heart:'00000000 03300330 31333333 33333333 03333330 00333300 00033000 00000000',
  ship:'00000011 00000111 00001511 00311510 03111100 00013100 07003000 20000000'
 };
-const tags={nst:'pxnst_dec21',fns:'pxfns_dec21',note:'pxnote_dec21',tern:'pxtern_dec21',github:'pxgit_dec21',remix:'pxremix_dec21'};
+const tags={pt:'pxpt_dec23',lights:'lights_dec23',nst:'pxnst_dec21',fns:'pxfns_dec21',note:'pxnote_dec21',tern:'pxtern_dec21',github:'pxgit_dec21',remix:'pxremix_dec21'};
 const params=new URLSearchParams(location.search);
-const sourceHosts={'nosignuptools.com':'nst','freenosignup.com':'fns'};
+const sourceHosts={'publictools.live':'pt','nosignuptools.com':'nst','freenosignup.com':'fns'};
 let from=params.get('from');
 if(!from && document.referrer){
  const host=new URL(document.referrer).hostname.replace(/^www\./,'');
  if(Object.hasOwn(sourceHosts,host))from=sourceHosts[host];
 }
-const tag=Object.hasOwn(tags,from)?tags[from]:'pixel_dec21';
+const winter=params.get('scene')==='winter';
+const tag=winter && from==='remix'?'winremix_dec23':Object.hasOwn(tags,from)?tags[from]:winter?'winter_dec23':'pixel_dec21';
 $('wall').href='https://canvas64.com/?via='+tag+'&utm_source='+tag+'#wall';
 const decode=s=>Array.from(s.replaceAll(' ',''),Number);
-let pixels=decode(templates.cat),ink=2,drag=null;
+const skyline=decode('10010077 00000107 01110000 05050111 05550404 15051444 05550404 11111111');
+const windows=[26,38,42,54];
+let pixels=winter?skyline.slice():decode(templates.cat),ink=winter?7:2,drag=null;
+if(winter){
+ document.title='Light a window · Canvas64';
+ $('title').textContent='Light a window. Pass it on.';
+ $('intro').textContent='It’s snowing in the city. Tap a dark window to turn its light on, then copy the remix link and send it to a friend. Each person gets an editable copy.';
+ $('winterLink').hidden=true;
+ for(const id of ['cat','heart','ship'])$(id).hidden=true;
+ $('lit').hidden=false;
+ $('skyline').hidden=false;
+ $('skyline').onclick=()=>{select(7);replace(skyline.slice())};
+}
 const undo=[],cells=[],pens=[],ctx=document.querySelector('canvas').getContext('2d');
 const msg=s=>{$('msg').textContent=s;$('manual').hidden=true};
 function select(n){ink=n;pens.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));$('ink').textContent=names[n]}
@@ -100,6 +116,10 @@ function render(){
   cells[i].style.background=ctx.fillStyle=palette[v];ctx.fillRect(i%8,i>>3,1,1);
   cells[i].setAttribute('aria-label','Row '+((i>>3)+1)+', column '+(i%8+1)+', '+names[v]);
  });
+ if(winter){
+  const n=windows.filter(i=>pixels[i]!==0).length;
+  $('lit').textContent=n===windows.length?'All windows lit! Save a PNG or pass your city on.':n+' of '+windows.length+' windows lit';
+ }
  $('undo').disabled=!undo.length;
 }
 function remember(){undo.push(pixels.slice());if(undo.length>80)undo.shift();msg('')}
@@ -137,7 +157,7 @@ $('save').onclick=()=>{
  const a=document.createElement('a');a.download='canvas64-avatar.png';a.href=out.toDataURL();a.click();msg('PNG ready. Keep this tab open while you preview.');
 };
 $('share').onclick=async()=>{
- const url=new URL(location.pathname,location.origin);url.search='?from=remix';url.hash=pixels.join('');
+ const url=new URL(location.pathname,location.origin);url.search=winter?'?scene=winter&from=remix':'?from=remix';url.hash=pixels.join('');
  try{await navigator.clipboard.writeText(url.href);msg('Remix link copied.')}
  catch{msg('Select and copy your link below.');$('manual').value=url.href;$('manual').hidden=false;$('manual').select()}
 };
@@ -149,8 +169,8 @@ $('load').onclick=()=>{
  replace(Array.from(v.match(/../g),n=>parseInt(n,16).toString(2).padStart(8,'0')).join('').split('').map(bit=>Number(bit)*ink));
 };
 if(/^#[0-7]{64}$/.test(location.hash))pixels=decode(location.hash.slice(1));
-else if(location.hash)msg('Invalid drawing link. Showing the cat.');
-select(2);render();$('read').click();
+else if(location.hash)msg('Invalid drawing link. Showing the original.');
+select(ink);render();$('read').click();
 </script>
 </body>
 </html>
