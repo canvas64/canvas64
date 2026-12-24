@@ -83,9 +83,9 @@ const templates={
  heart:'00000000 03300330 31333333 33333333 03333330 00333300 00033000 00000000',
  ship:'00000011 00000111 00001511 00311510 03111100 00013100 07003000 20000000'
 };
-const tags={pt:'pxpt_dec23',lights:'lights_dec23',nst:'pxnst_dec21',fns:'pxfns_dec21',note:'pxnote_dec21',tern:'pxtern_dec21',github:'pxgit_dec21',remix:'pxremix_dec21'};
+const tags={surf:'pxsurf_dec24',pt:'pxpt_dec23',lights:'lights_dec23',nst:'pxnst_dec21',fns:'pxfns_dec21',note:'pxnote_dec21',tern:'pxtern_dec21',github:'pxgit_dec21',remix:'pxremix_dec21'};
 const params=new URLSearchParams(location.search);
-const sourceHosts={'publictools.live':'pt','nosignuptools.com':'nst','freenosignup.com':'fns'};
+const sourceHosts={'websurfer.vercel.app':'surf','publictools.live':'pt','nosignuptools.com':'nst','freenosignup.com':'fns'};
 let from=params.get('from');
 if(!from && document.referrer){
  const host=new URL(document.referrer).hostname.replace(/^www\./,'');
