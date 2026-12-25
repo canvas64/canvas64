@@ -12,6 +12,8 @@ Choose one of 64 visual profiles on Base. Display your photo, name, about text a
 
 **[Try your image in the city before buying — no wallet needed](https://canvas64.github.io/canvas64/try-your-photo.html)**. Open a cell, choose “Try your photo”, and frame your own image locally. The preview does not publish or reserve a cell.
 
+**[Check an avatar at 33 and 66 pixels](https://canvas64.github.io/canvas64/avatar.html?from=github)**, compare two crops locally and save a square PNG.
+
 **[Draw an 8×8 avatar](https://canvas64.github.io/canvas64/pixel.html?from=github)**, send a friend a remix link and try your PNG on the wall for free.
 
 ### What a $50 buyout can pay
